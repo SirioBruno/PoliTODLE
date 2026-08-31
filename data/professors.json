@@ -1,0 +1,48 @@
+[
+    {
+        "id": 1,
+        "firstName": "Mario",
+        "lastName": "Rossi",
+        "department": "DAUIN",
+        "subjects": [
+            "Programmazione",
+            "Basi di dati"
+        ],
+        "degreeCourses": [
+            "Ingegneria Informatica"
+        ],
+        "role": "Professore associato",
+        "image": "mario-rossi.jpg"
+    },
+    {
+        "id": 2,
+        "firstName": "Luigi",
+        "lastName": "Bianchi",
+        "department": "DISMA",
+        "subjects": [
+            "Analisi Matematica I",
+            "Analisi Matematica II"
+        ],
+        "degreeCourses": [
+            "Ingegneria Informatica",
+            "Ingegneria Meccanica"
+        ],
+        "role": "Professore ordinario",
+        "image": "luigi-bianchi.jpg"
+    },
+    {
+        "id": 3,
+        "firstName": "Anna",
+        "lastName": "Verdi",
+        "department": "DET",
+        "subjects": [
+            "Elettrotecnica",
+            "Elettronica"
+        ],
+        "degreeCourses": [
+            "Ingegneria Elettronica"
+        ],
+        "role": "Ricercatore",
+        "image": "anna-verdi.jpg"
+    }
+]
