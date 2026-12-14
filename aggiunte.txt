@@ -1,0 +1,4 @@
+aggiungi:
+data nascita
+sesso
+componente goat

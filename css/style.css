@@ -1,0 +1,258 @@
+
+:root {
+    --polito-blue: #005b96;
+    --polito-blue-dark: #003b63;
+    --background: #f3f6f9;
+    --surface: #ffffff;
+    --text: #202b36;
+    --muted: #64748b;
+    --border: #d8e0e8;
+
+    --correct-bg: #a5d6a7;
+    --correct-text: #1b5e20;
+    --partial-bg: #fff0a6;
+    --partial-text: #725600;
+    --incorrect-bg: #efb0b0;
+    --incorrect-text: #7f1d1d;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text);
+    background-color: var(--background);
+
+    /* Fotografia del giorno con una patina scura */
+    background-image:
+        linear-gradient(
+            rgba(0, 25, 45, 0.48),
+            rgba(0, 25, 45, 0.48)
+        ),
+        var(--daily-background, none);
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    text-align: center;
+}
+
+/* Intestazione */
+
+header {
+    padding: 32px 20px 28px;
+    color: white;
+    /*background: var(--polito-blue-dark);*/
+    background: rgba(0, 59, 99, 0.88);
+    border-bottom: 5px solid var(--polito-blue);
+}
+
+header h1 {
+    margin: 0;
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    letter-spacing: -1px;
+}
+
+header p {
+    margin: 10px 0 0;
+    color: #e1edf7;
+    font-size: 1.05rem;
+}
+
+/* Area principale */
+
+main {
+    width: min(1100px, 100%);
+    margin: 0 auto;
+    padding: 32px 20px 48px;
+}
+
+#game {
+    padding: 28px;
+    /*background: var(--surface);*/
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(20, 45, 70, 0.06);
+}
+
+/* Ricerca professori */
+
+#search-container {
+    position: relative;
+    width: min(440px, 100%);
+    margin: 0 auto;
+}
+
+#professor-search {
+    width: 100%;
+    padding: 13px 15px;
+    font-size: 1rem;
+    color: var(--text);
+    background: white;
+    border: 1px solid #aab8c6;
+    border-radius: 7px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#professor-search:focus {
+    border-color: var(--polito-blue);
+    box-shadow: 0 0 0 3px rgba(0, 91, 150, 0.13);
+}
+
+/* Suggerimenti della ricerca */
+
+#professor-list {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    color: var(--text);
+    text-align: left;
+}
+
+#professor-list div {
+    padding: 11px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-top: none;
+    cursor: pointer;
+    transition: background-color 0.15s;
+}
+
+#professor-list div:hover {
+    background: #eaf3fa;
+}
+
+#professor-list div:last-child {
+    border-radius: 0 0 7px 7px;
+}
+
+/* Pulsante */
+
+#guess-button {
+    margin-top: 14px;
+    padding: 12px 30px;
+    color: white;
+    font-size: 1rem;
+    font-weight: bold;
+    background: var(--polito-blue);
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.15s;
+}
+
+#guess-button:hover:not(:disabled) {
+    background: var(--polito-blue-dark);
+    transform: translateY(-1px);
+}
+
+#guess-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Messaggi e tentativi */
+
+#result-message {
+    margin: 22px 0 8px;
+    font-weight: bold;
+}
+
+#attempts-counter {
+    margin: 8px 0 24px;
+    color: var(--muted);
+}
+
+/* Tabella dei risultati */
+
+#results-container {
+    margin-top: 24px;
+    overflow-x: auto;
+    border: 1px solid #cbd8e5;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(20, 45, 70, 0.06);
+}
+
+#results-table {
+    width: 100%;
+    min-width: 650px;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: white;
+}
+
+#results-table th,
+#results-table td {
+    padding: 13px 10px;
+    text-align: center;
+    border-right: 1px solid #d5e0ea;
+    border-bottom: 1px solid #d5e0ea;
+}
+
+#results-table th {
+    color: white;
+    background: var(--polito-blue-dark);
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-right-color: rgba(255, 255, 255, 0.2);
+    border-bottom: 2px solid var(--polito-blue);
+}
+
+#results-table th:last-child,
+#results-table td:last-child {
+    border-right: none;
+}
+
+#results-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#results-table td {
+    overflow-wrap: anywhere;
+}
+
+/* Indizi: verde, giallo e rosso */
+
+#results-table td.correct {
+    background-color: var(--correct-bg);
+    color: var(--correct-text);
+}
+
+#results-table td.partial {
+    background-color: var(--partial-bg);
+    color: var(--partial-text);
+}
+
+#results-table td.incorrect {
+    background-color: var(--incorrect-bg);
+    color: var(--incorrect-text);
+}
+
+/* Schermi piccoli */
+
+@media (max-width: 600px) {
+    header {
+        padding: 25px 16px;
+    }
+
+    main {
+        padding: 20px 10px 32px;
+    }
+
+    #game {
+        padding: 20px 12px;
+    }
+
+    #results-table th,
+    #results-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PoliTODLE</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>PoliTODLE</h1>
+        <p>Indovina il professore di oggi!</p>
+    </header>
+
+    <main>
+    <section id="game">
+
+        <div id="search-container">
+
+            <input
+                type="text"
+                id="professor-search"
+                placeholder="Cerca un professore..."
+                autocomplete="off"
+            >
+
+            <div id="professor-list"></div>
+
+        </div>
+
+        <button id="guess-button" disabled>
+            Prova
+        </button>
+
+        <p id="result-message"></p>
+
+        <p id="attempts-counter">Tentativi: 0/6</p>
+
+        <div id="results-container">
+            <table id="results-table">
+                <thead>
+                    <tr>
+                        <th>Professore</th>
+                        <th>Dipartimento</th>
+                        <th>Insegnamenti</th>
+                        <th>Corsi di laurea</th>
+                        <th>Ruolo</th>
+                    </tr>
+                </thead>
+
+                <tbody id="results-body">
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+</main>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
