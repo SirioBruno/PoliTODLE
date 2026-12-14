@@ -6,7 +6,6 @@ let dailyProfessor = null;
 let attempts = 0;
 let gameOver = false;
 const MAX_ATTEMPTS = 6;
-
 const ATTRIBUTES = [
     {
         label: "Professore",
@@ -52,12 +51,31 @@ function chooseDailyProfessor() {
 }
 
 async function loadProfessors() {
-    const response = await fetch("data/professors.json");
-    professors = await response.json();
+    try {
+        const response = await fetch("data/professors.json");
 
-    if (professors.length > 0) {
+        if (!response.ok) {
+            throw new Error(`Errore HTTP: ${response.status}`);
+        }
+
+        professors = await response.json();
+
+        if (!Array.isArray(professors) || professors.length === 0) {
+            throw new Error("Il file non contiene professori validi.");
+        }
+
         chooseDailyProfessor();
+
         console.log("Professore del giorno:", dailyProfessor);
+
+    } catch (error) {
+        console.error("Errore nel caricamento dei professori:", error);
+
+        document.getElementById("result-message").textContent =
+            "Impossibile caricare i professori. Riprova più tardi.";
+
+        document.getElementById("guess-button").disabled = true;
+        document.getElementById("professor-search").disabled = true;
     }
 }
 
