@@ -7,6 +7,40 @@ let attempts = 0;
 let gameOver = false;
 const MAX_ATTEMPTS = 6;
 
+const ATTRIBUTES = [
+    {
+        label: "Professore",
+        getValue: professor =>
+            `${professor.firstName} ${professor.lastName}`,
+        getClass: (guess, daily) =>
+            guess.id === daily.id ? "correct" : "incorrect"
+    },
+    {
+        label: "Dipartimento",
+        getValue: professor => professor.department,
+        getClass: (guess, daily) =>
+            guess.department === daily.department ? "correct" : "incorrect"
+    },
+    {
+        label: "Insegnamenti",
+        getValue: professor => professor.subjects.join(", "),
+        getClass: (guess, daily) =>
+            compareArray(guess.subjects, daily.subjects)
+    },
+    {
+        label: "Corsi di laurea",
+        getValue: professor => professor.degreeCourses.join(", "),
+        getClass: (guess, daily) =>
+            compareArray(guess.degreeCourses, daily.degreeCourses)
+    },
+    {
+        label: "Ruolo",
+        getValue: professor => professor.role,
+        getClass: (guess, daily) =>
+            guess.role === daily.role ? "correct" : "incorrect"
+    }
+];
+
 function chooseDailyProfessor() {
     const today = new Date();
     const dayNumber = Math.floor(
@@ -25,6 +59,21 @@ async function loadProfessors() {
         chooseDailyProfessor();
         console.log("Professore del giorno:", dailyProfessor);
     }
+}
+
+function generateResultsHeader() {
+    const header = document.getElementById("results-header");
+    const row = document.createElement("tr");
+
+    ATTRIBUTES.forEach(attribute => {
+        const cell = document.createElement("th");
+
+        cell.textContent = attribute.label;
+
+        row.appendChild(cell);
+    });
+
+    header.appendChild(row);
 }
 
 function searchProfessors(searchText) {
@@ -152,45 +201,14 @@ function addGuessRow(professor) {
     const resultsBody = document.getElementById("results-body");
     const row = document.createElement("tr");
 
-    const fullName =
-        `${professor.firstName} ${professor.lastName}`;
-
-    // Valori da mostrare nella tabella
-    const values = [
-        fullName,
-        professor.department,
-        professor.subjects.join(", "),
-        professor.degreeCourses.join(", "),
-        professor.role
-    ];
-
-    // Colore da assegnare a ogni cella
-    const classes = [
-        professor.id === dailyProfessor.id
-            ? "correct"
-            : "incorrect",
-
-        professor.department === dailyProfessor.department
-            ? "correct"
-            : "incorrect",
-
-        compareArray(professor.subjects, dailyProfessor.subjects),
-
-        compareArray(
-            professor.degreeCourses,
-            dailyProfessor.degreeCourses
-        ),
-
-        professor.role === dailyProfessor.role
-            ? "correct"
-            : "incorrect"
-    ];
-
-    values.forEach((value, index) => {
+    ATTRIBUTES.forEach(attribute => {
         const cell = document.createElement("td");
 
+        const value = attribute.getValue(professor);
+        const cellClass = attribute.getClass(professor, dailyProfessor);
+
         cell.textContent = value;
-        cell.classList.add(classes[index]);
+        cell.classList.add(cellClass);
 
         row.appendChild(cell);
     });
@@ -209,6 +227,8 @@ searchInput.addEventListener("input", () => {
 const guessButton = document.getElementById("guess-button");
 
 guessButton.addEventListener("click", submitGuess);
+
+generateResultsHeader();
 
 loadProfessors();
 
