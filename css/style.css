@@ -235,6 +235,24 @@ main {
     color: var(--incorrect-text);
 }
 
+.higher {
+    background-color: var(--incorrect-bg);
+    color: var(--incorrect-text);
+}
+
+.lower {
+    background-color: var(--incorrect-bg);
+    color: var(--incorrect-text);
+}
+
+.higher::after {
+    content: " ↑";
+}
+
+.lower::after {
+    content: " ↓";
+}
+
 /* Schermi piccoli */
 
 @media (max-width: 600px) {

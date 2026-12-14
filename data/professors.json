@@ -12,7 +12,10 @@
             "Ingegneria Informatica"
         ],
         "role": "Professore associato",
-        "image": "mario-rossi.jpg"
+        "image": "mario-rossi.jpg",
+        "birthYear": 1975,
+        "gender": "M",
+        "goat": "Sì"
     },
     {
         "id": 2,
@@ -28,7 +31,10 @@
             "Ingegneria Meccanica"
         ],
         "role": "Professore ordinario",
-        "image": "luigi-bianchi.jpg"
+        "image": "luigi-bianchi.jpg",
+        "birthYear": 1968,
+        "gender": "M",
+        "goat": "Sni"
     },
     {
         "id": 3,
@@ -43,6 +49,9 @@
             "Ingegneria Elettronica"
         ],
         "role": "Ricercatore",
-        "image": "anna-verdi.jpg"
+        "image": "anna-verdi.jpg",
+        "birthYear": 1982,
+        "gender": "F",
+        "goat": "No"
     }
 ]

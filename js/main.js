@@ -37,6 +37,44 @@ const ATTRIBUTES = [
         getValue: professor => professor.role,
         getClass: (guess, daily) =>
             guess.role === daily.role ? "correct" : "incorrect"
+    },
+    {
+    label: "Anno di nascita",
+    getValue: professor => professor.birthYear,
+    getClass: (guess, daily) => {
+        if (guess.birthYear === daily.birthYear) {
+            return "correct";
+        }
+
+        return daily.birthYear > guess.birthYear
+            ? "higher"
+            : "lower";
+    }
+    },
+    {
+        label: "Sesso",
+        getValue: professor => professor.gender,
+        getClass: (guess, daily) =>
+            guess.gender === daily.gender ? "correct" : "incorrect"
+    },
+    {
+        label: "GOAT 🐐",
+        getValue: professor => professor.goat,
+        getClass: (guess, daily) => {
+            const goatLevels = {
+                "no": 0,
+                "sni": 1,
+                "si": 2
+            };
+
+            if (guess.goat === daily.goat) {
+                return "correct";
+            }
+
+            return goatLevels[daily.goat] > goatLevels[guess.goat]
+                ? "higher"
+                : "lower";
+        }
     }
 ];
 
