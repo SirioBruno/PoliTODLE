@@ -78,6 +78,7 @@ const ATTRIBUTES = [
     }
 ];
 
+
 function chooseDailyProfessor() {
     const today = new Date();
     const dayNumber = Math.floor(
@@ -88,6 +89,103 @@ function chooseDailyProfessor() {
     dailyProfessor = professors[index];
 }
 
+function validateProfessors(data) {
+    const errors = [];
+
+    // Controlliamo che il contenuto sia un array
+    if (!Array.isArray(data) || data.length === 0) {
+        return ["Il file deve contenere almeno un professore."];
+    }
+
+    const professorIds = new Set();
+
+    data.forEach((professor, index) => {
+        const position = `Professore ${index + 1}`;
+
+        // Controlliamo che sia un oggetto
+        if (
+            professor === null ||
+            typeof professor !== "object" ||
+            Array.isArray(professor)
+        ) {
+            errors.push(`${position}: dati non validi.`);
+            return;
+        }
+
+        // ID
+        if (!Number.isInteger(professor.id) || professor.id <= 0) {
+            errors.push(`${position}: ID non valido.`);
+        } else if (professorIds.has(professor.id)) {
+            errors.push(`${position}: ID duplicato (${professor.id}).`);
+        } else {
+            professorIds.add(professor.id);
+        }
+
+        // Campi testuali
+        const textFields = [
+            "firstName",
+            "lastName",
+            "department",
+            "role",
+            "image"
+        ];
+
+        textFields.forEach(field => {
+            if (
+                typeof professor[field] !== "string" ||
+                professor[field].trim() === ""
+            ) {
+                errors.push(`${position}: campo ${field} non valido.`);
+            }
+        });
+
+        // Array
+        const arrayFields = ["subjects", "degreeCourses"];
+
+        arrayFields.forEach(field => {
+            if (
+                !Array.isArray(professor[field]) ||
+                professor[field].length === 0 ||
+                !professor[field].every(
+                    value => typeof value === "string" && value.trim() !== ""
+                )
+            ) {
+                errors.push(`${position}: campo ${field} non valido.`);
+            }
+        });
+
+        // Anno di nascita
+        const currentYear = new Date().getFullYear();
+
+        if (
+            !Number.isInteger(professor.birthYear) ||
+            professor.birthYear < 1900 ||
+            professor.birthYear > currentYear
+        ) {
+            errors.push(`${position}: anno di nascita non valido.`);
+        }
+
+        // Sesso
+        if (!["M", "F"].includes(professor.gender)) {
+            errors.push(`${position}: sesso non valido.`);
+        }
+
+        // GOAT
+        if (!["si", "sni", "no"].includes(professor.goat)) {
+            errors.push(`${position}: valore GOAT non valido.`);
+        }
+    });
+
+    return errors;
+}
+
+class ProfessorDataValidationError extends Error {
+    constructor(errors) {
+        super(errors.join("\n"));
+        this.name = "ProfessorDataValidationError";
+    }
+}
+
 async function loadProfessors() {
     try {
         const response = await fetch("data/professors.json");
@@ -96,11 +194,15 @@ async function loadProfessors() {
             throw new Error(`Errore HTTP: ${response.status}`);
         }
 
-        professors = await response.json();
+        const data = await response.json();
 
-        if (!Array.isArray(professors) || professors.length === 0) {
-            throw new Error("Il file non contiene professori validi.");
+        const validationErrors = validateProfessors(data);
+
+        if (validationErrors.length > 0) {
+            throw new ProfessorDataValidationError(validationErrors);
         }
+
+        professors = data;
 
         chooseDailyProfessor();
 
@@ -109,8 +211,15 @@ async function loadProfessors() {
     } catch (error) {
         console.error("Errore nel caricamento dei professori:", error);
 
-        document.getElementById("result-message").textContent =
-            "Impossibile caricare i professori. Riprova più tardi.";
+        const resultMessage = document.getElementById("result-message");
+
+        if (error instanceof ProfessorDataValidationError) {
+            resultMessage.textContent =
+                "I dati dei professori non sono validi. Controlla la console per maggiori dettagli.";
+        } else {
+            resultMessage.textContent =
+                "Impossibile caricare i professori. Riprova più tardi.";
+        }
 
         document.getElementById("guess-button").disabled = true;
         document.getElementById("professor-search").disabled = true;

@@ -15,7 +15,7 @@
         "image": "mario-rossi.jpg",
         "birthYear": 1975,
         "gender": "M",
-        "goat": "Sì"
+        "goat": "si"
     },
     {
         "id": 2,
@@ -34,7 +34,7 @@
         "image": "luigi-bianchi.jpg",
         "birthYear": 1968,
         "gender": "M",
-        "goat": "Sni"
+        "goat": "sni"
     },
     {
         "id": 3,
@@ -52,6 +52,6 @@
         "image": "anna-verdi.jpg",
         "birthYear": 1982,
         "gender": "F",
-        "goat": "No"
+        "goat": "no"
     }
 ]
